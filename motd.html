@@ -1,12 +1,31 @@
 <!DOCTYPE html>
 <html>
-<head><meta charset="utf-8"></head>
-<body style="margin:0; padding:10px; background:#0a0c0b; color:white; font-family:Impact, sans-serif; text-align:center;">
-  <img src="motd.png" style="max-width:100%; max-height:60vh;">
-  <h2 style="color:#28dc64;">Bienvenido a la Academia Sekai</h2>
-  <p>1. No mates sin pruebas.</p>
-  <p>2. Vota con cabeza en las rondas de Juicio.</p>
-  <p>COMANDOS: F6 para el Menú de bailes, P para cambiar vuestro modelo, C para abrir la tienda T/D.</p>
-<img src="motd2.png" style="max-width:100%; max-height:35vh;">
+<head>
+<meta charset="utf-8">
+<style>
+  body { margin:0; padding:20px; color:#f5faf6; font-family:Impact, sans-serif; text-align:center;
+         background:repeating-linear-gradient(135deg, #0a0c0b 0px, #0a0c0b 20px, #0f1a13 20px, #0f1a13 40px); }
+  h1 { display:inline-block; margin:0 0 6px; padding:8px 30px; background:#28dc64; color:#08100a;
+       font-size:34px; transform:skew(-10deg); box-shadow:8px 8px 0 #e11423; }
+  .sub { color:#28dc64; letter-spacing:4px; margin:14px 0; }
+  img { max-width:47%; max-height:35vh; border:3px solid #28dc64; }
+  .norma { max-width:520px; margin:10px auto; padding:10px 16px; text-align:left; font-size:18px;
+           background:#08100a; border-left:8px solid #28dc64; }
+  .norma b { color:#e11423; font-size:24px; margin-right:12px; }
+  .aviso { margin-top:18px; color:#e11423; font-size:22px; }
+</style>
+</head>
+<body>
+  <h1>ACADEMIA DE LA DESESPERACIÓN</h1>
+  <p class="sub">REGLAMENTO ESCOLAR</p>
+
+  <img src="motd.png">
+  <img src="motd2.png" onerror="this.style.display='none'">
+
+  <div class="norma"><b>01</b>No mates sin pruebas.</div>
+  <div class="norma"><b>02</b>Al hallarse un cadáver, habrá juicio escolar (Solo par partidas con mas de 5 personas). No habrá otro juicio hasta pasados 3 minutos, vota con cabeza.</div>
+  <div class="norma"><b>03</b>Los muertos no hablan. Ni por chat ni por voz.</div>
+  <div class="norma"><b>04</b>El culpable negará todo. No te fíes de nadie.</div>
+  <p class="aviso">¡Que empiece el juego de matanza!</p>
 </body>
 </html>
