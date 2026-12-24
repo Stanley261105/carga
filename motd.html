@@ -3,29 +3,60 @@
 <head>
 <meta charset="utf-8">
 <style>
-  body { margin:0; padding:20px; color:#f5faf6; font-family:Impact, sans-serif; text-align:center;
+  body { margin:0; padding:0 20px 20px; color:#f5faf6; font-family:Impact, sans-serif; text-align:center; overflow-x:hidden;
          background:repeating-linear-gradient(135deg, #0a0c0b 0px, #0a0c0b 20px, #0f1a13 20px, #0f1a13 40px); }
-  h1 { display:inline-block; margin:0 0 6px; padding:8px 30px; background:#28dc64; color:#08100a;
-       font-size:34px; transform:skew(-10deg); box-shadow:8px 8px 0 #e11423; }
-  .sub { color:#28dc64; letter-spacing:4px; margin:14px 0; }
-  img { max-width:47%; max-height:35vh; border:3px solid #28dc64; }
-  .norma { max-width:520px; margin:10px auto; padding:10px 16px; text-align:left; font-size:18px;
-           background:#08100a; border-left:8px solid #28dc64; }
-  .norma b { color:#e11423; font-size:24px; margin-right:12px; }
-  .aviso { margin-top:18px; color:#e11423; font-size:22px; }
+  .cinta { margin:0 -20px 18px; padding:6px 0; background:#e11423; overflow:hidden; white-space:nowrap; letter-spacing:4px; }
+  .cinta span { display:inline-block; animation:correr 18s linear infinite; }
+  h1 { display:inline-block; margin:0; padding:10px 34px; background:#28dc64; color:#08100a; font-size:36px;
+       transform:skew(-10deg); box-shadow:8px 8px 0 #e11423; animation:latir 1.6s ease-in-out infinite; }
+  .sub { color:#28dc64; letter-spacing:8px; margin:18px 0; animation:parpadeo 2s infinite; }
+  .fotos img { max-width:47%; max-height:34vh; vertical-align:middle; border:3px solid #28dc64;
+               box-shadow:0 0 22px #28dc64; animation:flotar 3s ease-in-out infinite; }
+  .norma { max-width:540px; margin:10px auto; padding:12px 16px; text-align:left; font-size:18px;
+           background:#08100a; border-left:8px solid #28dc64; transition:0.2s;
+           animation:entrar 0.6s ease-out backwards; }
+  .norma:hover { border-left-color:#e11423; transform:scale(1.04); }
+  .norma b { color:#e11423; font-size:26px; margin-right:12px; }
+  .aviso { margin-top:20px; color:#e11423; font-size:26px; text-shadow:0 0 12px #e11423; animation:latir 1s infinite; }
+  .gota { position:fixed; top:-20px; width:8px; height:14px; border-radius:50%; background:#e11423;
+          opacity:0.7; z-index:-1; animation:caer linear infinite; }
+
+  @keyframes correr { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+  @keyframes latir { 50% { scale:1.06; } }
+  @keyframes parpadeo { 50% { opacity:0.35; } }
+  @keyframes flotar { 50% { transform:translateY(-8px); } }
+  @keyframes entrar { from { opacity:0; transform:translateX(-80px); } }
+  @keyframes caer { to { transform:translateY(110vh); } }
 </style>
 </head>
 <body>
+  <div class="cinta"><span id="cinta"></span></div>
+
   <h1>ACADEMIA DE LA DESESPERACIÓN</h1>
   <p class="sub">REGLAMENTO ESCOLAR</p>
 
-  <img src="motd.png">
-  <img src="motd2.gif" onerror="this.style.display='none'">
+  <div class="fotos">
+    <img src="motd.png">
+    <img src="motd2.gif" onerror="this.style.display='none'">
+  </div>
 
-  <div class="norma"><b>01</b>No mates sin pruebas.</div>
-  <div class="norma"><b>02</b>Al hallarse un cadáver, habrá juicio escolar (Solo par partidas con mas de 5 personas). No habrá otro juicio hasta pasados 3 minutos, vota con cabeza.</div>
-  <div class="norma"><b>03</b>Los muertos no hablan. Ni por chat ni por voz.</div>
-  <div class="norma"><b>04</b>El culpable negará todo. No te fíes de nadie.</div>
+  <div class="norma" style="animation-delay:0.2s"><b>01</b>No mates sin pruebas.</div>
+  <div class="norma" style="animation-delay:0.4s"><b>02</b>Al hallarse un cadáver, habrá juicio escolar (solo si quedan 5 o más vivos). No habrá otro juicio hasta pasados 3 minutos. Vota con cabeza.</div>
+  <div class="norma" style="animation-delay:0.6s"><b>03</b>Los muertos no hablan. Ni por chat ni por voz.</div>
+  <div class="norma" style="animation-delay:0.8s"><b>04</b>El culpable negará todo. No te fíes de nadie.</div>
+
   <p class="aviso">¡Que empiece el juego de matanza!</p>
+
+  <script>
+    document.getElementById("cinta").textContent = new Array(21).join("☠ PROHIBIDO ABANDONAR LA ACADEMIA ☠   ");
+    for (var i = 0; i < 25; i++) {
+      var g = document.createElement("div");
+      g.className = "gota";
+      g.style.left = Math.random() * 100 + "%";
+      g.style.animationDuration = 3 + Math.random() * 4 + "s";
+      g.style.animationDelay = -Math.random() * 7 + "s";
+      document.body.appendChild(g);
+    }
+  </script>
 </body>
 </html>
